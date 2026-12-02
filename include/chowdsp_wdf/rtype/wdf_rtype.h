@@ -56,15 +56,15 @@ namespace wdf
         /** Computes both the incident and reflected waves at this root node. */
         inline void compute() noexcept
         {
-            rtype_detail::RtypeScatter (S_matrix, a_vec, b_vec);
-
             int i = 0;
             for (auto* port : downPorts)
-            {
-                port->incident (b_vec[i]);
-                a_vec[i] = port->reflected();
-                i++;
-            }
+                a_vec[i++] = port->reflected();
+
+            rtype_detail::RtypeScatter (S_matrix, a_vec, b_vec);
+
+            i = 0;
+            for (auto* port : downPorts)
+                port->incident (b_vec[i++]);
         }
 
         /** Implement this function to set the scattering matrix when an incoming impedance changes */
