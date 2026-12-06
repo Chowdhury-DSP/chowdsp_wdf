@@ -23,6 +23,9 @@ add_custom_command(TARGET chowdsp_wdf_tests
 if(NOT ("${CHOWDSP_WDF_TEST_WITH_XSIMD_VERSION}" STREQUAL ""))
     target_link_libraries(chowdsp_wdf_tests PRIVATE ${PROJECT_NAME} xsimd)
     target_compile_definitions(chowdsp_wdf_tests PRIVATE CHOWDSP_WDF_TEST_WITH_XSIMD=1)
+
+    # C++17 supports 32-byte alignment, which is required for compilers that default to AVX2
+    target_compile_features(chowdsp_wdf_tests PRIVATE cxx_std_17)
 endif()
 
 option(CHOWDSP_WDF_CODE_COVERAGE "Build tests with code coverage flags" OFF)

@@ -10,7 +10,7 @@ on:
 jobs:
   build_and_test:
     name: Make and deploy docs
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     
     steps:
     - name: Install Linux Deps
