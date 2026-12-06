@@ -30,7 +30,8 @@ namespace wdft
             b_vec.clear();
             a_vec.clear();
 
-            rtype_detail::forEachInTuple ([&] (auto& port, size_t) { port.connectToParent (this); },
+            rtype_detail::forEachInTuple ([&] (auto& port, size_t)
+                                          { port.connectToParent (this); },
                                           downPorts);
         }
 
@@ -39,7 +40,8 @@ namespace wdft
             b_vec.clear();
             a_vec.clear();
 
-            rtype_detail::forEachInTuple ([&] (auto& port, size_t) { port.connectToParent (this); },
+            rtype_detail::forEachInTuple ([&] (auto& port, size_t)
+                                          { port.connectToParent (this); },
                                           downPorts);
         }
 
@@ -52,7 +54,8 @@ namespace wdft
         constexpr auto getPortImpedances()
         {
             std::array<T, numPorts> portImpedances {};
-            rtype_detail::forEachInTuple ([&] (auto& port, size_t i) { portImpedances[i] = port.wdf.R; },
+            rtype_detail::forEachInTuple ([&] (auto& port, size_t i)
+                                          { portImpedances[i] = port.wdf.R; },
                                           downPorts);
 
             return portImpedances;
@@ -69,10 +72,12 @@ namespace wdft
         /** Computes both the incident and reflected waves at this root node. */
         inline void compute() noexcept
         {
-            rtype_detail::forEachInTuple ([&] (auto& port, size_t i) { a_vec[i] = port.reflected(); },
+            rtype_detail::forEachInTuple ([&] (auto& port, size_t i)
+                                          { a_vec[i] = port.reflected(); },
                                           downPorts);
             rtype_detail::RtypeScatter (S_matrix, a_vec, b_vec);
-            rtype_detail::forEachInTuple ([&] (auto& port, size_t i) { port.incident (b_vec[i]); },
+            rtype_detail::forEachInTuple ([&] (auto& port, size_t i)
+                                          { port.incident (b_vec[i]); },
                                           downPorts);
         }
 

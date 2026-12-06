@@ -117,7 +117,8 @@ TEST_CASE ("Basic Circuits Test")
         PolarityInverter<double> p1 (&s1);
         IdealVoltageSource<double> vs { &p1 };
 
-        auto testFreq = [&] (double freq, double expectedMagDB) {
+        auto testFreq = [&] (double freq, double expectedMagDB)
+        {
             c1.reset();
 
             double magnitude = 0.0;
@@ -153,7 +154,8 @@ TEST_CASE ("Basic Circuits Test")
         static constexpr float C = 1.0e-6f;
         static constexpr float L = 0.022f;
 
-        auto testFreq = [&] (float freq, float expectedMagDB, auto& vs, auto& p1, auto& l1) {
+        auto testFreq = [&] (float freq, float expectedMagDB, auto& vs, auto& p1, auto& l1)
+        {
             float magnitude = 0.0f;
             for (int n = 0; n < (int) fs; ++n)
             {
@@ -226,14 +228,16 @@ TEST_CASE ("Basic Circuits Test")
     {
         static constexpr float fs = 44100.0f;
 
-        auto checkImpedanceChange = [=] (auto component, float value1, float value2, auto changeFunc, auto impedanceCalc) {
+        auto checkImpedanceChange = [=] (auto component, float value1, float value2, auto changeFunc, auto impedanceCalc)
+        {
             REQUIRE (component.wdf.R == impedanceCalc (value1));
 
             changeFunc (component, value2);
             REQUIRE (component.wdf.R == impedanceCalc (value2));
         };
 
-        auto checkImpedanceProp = [=] (auto component, float value1, float value2, auto changeFunc, auto impedanceCalc) {
+        auto checkImpedanceProp = [=] (auto component, float value1, float value2, auto changeFunc, auto impedanceCalc)
+        {
             static constexpr float otherR = 5000.0f;
             Resistor<float> r2 { otherR };
             WDFSeries<float> s1 (&component, &r2);
@@ -248,38 +252,60 @@ TEST_CASE ("Basic Circuits Test")
             REQUIRE (is.reflected() == 2.0f * s1.wdf.R);
         };
 
-        auto doImpedanceChecks = [=] (auto... params) {
+        auto doImpedanceChecks = [=] (auto... params)
+        {
             checkImpedanceChange (params...);
             checkImpedanceProp (params...);
         };
 
         // resistor
         doImpedanceChecks (
-            Resistor<float> { 1000.0f }, 1000.0f, 2000.0f, [=] (auto& r, float value) { r.setResistanceValue (value); }, [=] (float value) { return value; });
+            Resistor<float> { 1000.0f }, 1000.0f, 2000.0f, [=] (auto& r, float value)
+            { r.setResistanceValue (value); },
+            [=] (float value)
+            { return value; });
 
         // capacitor
         doImpedanceChecks (
-            Capacitor<float> { 1.0e-6f, fs }, 1.0e-6f, 2.0e-6f, [=] (auto& c, float value) { c.setCapacitanceValue (value); }, [=] (float value) { return 1.0f / (2.0f * value * (float) fs); });
+            Capacitor<float> { 1.0e-6f, fs }, 1.0e-6f, 2.0e-6f, [=] (auto& c, float value)
+            { c.setCapacitanceValue (value); },
+            [=] (float value)
+            { return 1.0f / (2.0f * value * (float) fs); });
 
         // capacitor alpha
         doImpedanceChecks (
-            CapacitorAlpha<float> { 1.0e-6f, fs, 0.5f }, 1.0e-6f, 2.0e-6f, [=] (auto& c, float value) { c.setCapacitanceValue (value); }, [=] (float value) { return 1.0f / (1.5f * value * (float) fs); });
+            CapacitorAlpha<float> { 1.0e-6f, fs, 0.5f }, 1.0e-6f, 2.0e-6f, [=] (auto& c, float value)
+            { c.setCapacitanceValue (value); },
+            [=] (float value)
+            { return 1.0f / (1.5f * value * (float) fs); });
 
         // inductor
         doImpedanceChecks (
-            Inductor<float> { 1.0f, fs }, 1.0f, 2.0f, [=] (auto& i, float value) { i.setInductanceValue (value); }, [=] (float value) { return 2.0f * value * (float) fs; });
+            Inductor<float> { 1.0f, fs }, 1.0f, 2.0f, [=] (auto& i, float value)
+            { i.setInductanceValue (value); },
+            [=] (float value)
+            { return 2.0f * value * (float) fs; });
 
         // inductor alpha
         doImpedanceChecks (
-            InductorAlpha<float> { 1.0f, fs, 0.5f }, 1.0f, 2.0f, [=] (auto& i, float value) { i.setInductanceValue (value); }, [=] (float value) { return 1.5f * value * (float) fs; });
+            InductorAlpha<float> { 1.0f, fs, 0.5f }, 1.0f, 2.0f, [=] (auto& i, float value)
+            { i.setInductanceValue (value); },
+            [=] (float value)
+            { return 1.5f * value * (float) fs; });
 
         // resistive voltage source
         doImpedanceChecks (
-            ResistiveVoltageSource<float> { 1000.0f }, 1000.0f, 2000.0f, [=] (auto& r, float value) { r.setResistanceValue (value); }, [=] (float value) { return value; });
+            ResistiveVoltageSource<float> { 1000.0f }, 1000.0f, 2000.0f, [=] (auto& r, float value)
+            { r.setResistanceValue (value); },
+            [=] (float value)
+            { return value; });
 
         // resistive current source
         doImpedanceChecks (
-            ResistiveCurrentSource<float> { 1000.0f }, 1000.0f, 2000.0f, [=] (auto& r, float value) { r.setResistanceValue (value); }, [=] (float value) { return value; });
+            ResistiveCurrentSource<float> { 1000.0f }, 1000.0f, 2000.0f, [=] (auto& r, float value)
+            { r.setResistanceValue (value); },
+            [=] (float value)
+            { return value; });
     }
 
     SECTION ("Open Test")

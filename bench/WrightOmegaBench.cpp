@@ -17,34 +17,35 @@ inline auto makeRandomVector (int num)
     std::normal_distribution<float> dist { (T) -10, (T) 10 };
 
     std::vector<T> vec ((size_t) num);
-    std::generate (vec.begin(), vec.end(), [&dist, &mersenne_engine]() { return dist (mersenne_engine); });
+    std::generate (vec.begin(), vec.end(), [&dist, &mersenne_engine]()
+                   { return dist (mersenne_engine); });
 
     return std::move (vec);
 }
 
-#define SCALAR_BENCH(name, testVec, func) \
-  static void name (benchmark::State& state) \
-  { \
-      for (auto _ : state) \
-      { \
-          for (int i = 0; i < N; ++i) \
-              (testVec)[i] = func ((testVec) [i]); \
-      } \
-  }                                       \
-  BENCHMARK(name)->MinTime (3);
+#define SCALAR_BENCH(name, testVec, func)           \
+    static void name (benchmark::State& state)      \
+    {                                               \
+        for (auto _ : state)                        \
+        {                                           \
+            for (int i = 0; i < N; ++i)             \
+                (testVec)[i] = func ((testVec)[i]); \
+        }                                           \
+    }                                               \
+    BENCHMARK (name)->MinTime (3);
 
-#define SIMD_BENCH(name, testVec, func, SIMDType) \
-  static void name (benchmark::State& state) \
-  { \
-      SIMDType y;                                            \
-      for (auto _ : state) \
-      { \
-          for (int i = 0; i < N; ++i) \
-              y = func ((SIMDType) (testVec) [i]); \
-      } \
-      (testVec)[0] = y.get (0);\
-  } \
-  BENCHMARK(name)->MinTime (3);
+#define SIMD_BENCH(name, testVec, func, SIMDType)   \
+    static void name (benchmark::State& state)      \
+    {                                               \
+        SIMDType y;                                 \
+        for (auto _ : state)                        \
+        {                                           \
+            for (int i = 0; i < N; ++i)             \
+                y = func ((SIMDType) (testVec)[i]); \
+        }                                           \
+        (testVec)[0] = y.get (0);                   \
+    }                                               \
+    BENCHMARK (name)->MinTime (3);
 
 constexpr int N = 1000;
 static auto testFloatVec = makeRandomVector<float> (N);

@@ -162,7 +162,8 @@ namespace wdf
         }
 
         /** Implement this function to set the scattering matrix when an incoming impedance changes */
-        std::function<T (RtypeAdaptor&)> impedanceCalculator = [] (auto&) { return (T) 1; };
+        std::function<T (RtypeAdaptor&)> impedanceCalculator = [] (auto&)
+        { return (T) 1; };
 
     private:
         int getPortIndex (int vectorIndex)

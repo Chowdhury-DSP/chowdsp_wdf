@@ -90,7 +90,6 @@ inline T select (bool b, const T& t, const T& f)
 
 #endif //CHOWDSP_WDF_SAMPLE_TYPE_H
 
-
 namespace chowdsp
 {
 namespace wdft
@@ -164,7 +163,6 @@ namespace wdft
 } // namespace chowdsp
 
 #endif // CHOWDSP_WDF_WDFT_BASE_H
-
 
 namespace chowdsp
 {
@@ -740,7 +738,6 @@ namespace wdft
 
 // #include "wdft_base.h"
 
-
 namespace chowdsp
 {
 namespace wdft
@@ -1125,7 +1122,6 @@ namespace wdft
 
 // #include "wdft_base.h"
 
-
 namespace chowdsp
 {
 namespace wdft
@@ -1373,9 +1369,7 @@ namespace wdft
 
 // #include "wdft_base.h"
 
-
 // #include "../math/signum.h"
-
 
 namespace chowdsp
 {
@@ -1436,7 +1430,6 @@ namespace signum
 #include <cstdint>
 #include <cstddef>
 // #include "sample_type.h"
-
 
 namespace chowdsp
 {
@@ -1745,7 +1738,6 @@ namespace Omega
 
 #endif //OMEGA_H_INCLUDED
 
-
 namespace chowdsp
 {
 namespace wdft
@@ -1962,7 +1954,6 @@ namespace wdft
 } // namespace chowdsp
 
 #endif //CHOWDSP_WDF_WDFT_NONLINEARITIES_H
-
 
 #endif // CHOWDSP_WDF_T_INCLUDED
 
@@ -2061,7 +2052,6 @@ inline T select (bool b, const T& t, const T& f)
 
 #endif //CHOWDSP_WDF_SAMPLE_TYPE_H
 
-
 namespace chowdsp
 {
 namespace wdft
@@ -2135,7 +2125,6 @@ namespace wdft
 } // namespace chowdsp
 
 #endif // CHOWDSP_WDF_WDFT_BASE_H
-
 
 namespace chowdsp
 {
@@ -2711,7 +2700,6 @@ namespace wdft
 
 // #include "wdft_base.h"
 
-
 namespace chowdsp
 {
 namespace wdft
@@ -3096,7 +3084,6 @@ namespace wdft
 
 // #include "wdft_base.h"
 
-
 namespace chowdsp
 {
 namespace wdft
@@ -3344,9 +3331,7 @@ namespace wdft
 
 // #include "wdft_base.h"
 
-
 // #include "../math/signum.h"
-
 
 namespace chowdsp
 {
@@ -3407,7 +3392,6 @@ namespace signum
 #include <cstdint>
 #include <cstddef>
 // #include "sample_type.h"
-
 
 namespace chowdsp
 {
@@ -3716,7 +3700,6 @@ namespace Omega
 
 #endif //OMEGA_H_INCLUDED
 
-
 namespace chowdsp
 {
 namespace wdft
@@ -3934,9 +3917,7 @@ namespace wdft
 
 #endif //CHOWDSP_WDF_WDFT_NONLINEARITIES_H
 
-
 #endif // CHOWDSP_WDF_T_INCLUDED
-
 
 namespace chowdsp
 {
@@ -4062,7 +4043,6 @@ namespace wdf
 } // namespace chowdsp
 
 #endif //CHOWDSP_WDF_WDF_BASE_H
-
 
 namespace chowdsp
 {
@@ -4336,7 +4316,6 @@ namespace wdf
 
 // #include "wdf_base.h"
 
-
 namespace chowdsp
 {
 namespace wdf
@@ -4425,7 +4404,6 @@ namespace wdf
 
 // #include "wdf_base.h"
 
-
 namespace chowdsp
 {
 namespace wdf
@@ -4490,7 +4468,6 @@ namespace wdf
 #define CHOWDSP_WDF_WDF_NONLINEARITIES_H
 
 // #include "wdf_base.h"
-
 
 namespace chowdsp
 {
@@ -4627,7 +4604,6 @@ namespace wdf
 
 #endif //CHOWDSP_WDF_WDF_NONLINEARITIES_H
 
-
 #endif // CHOWDSP_WDF_H_INCLUDED
 
 // #include "rtype/rtype.h"
@@ -4691,7 +4667,6 @@ inline T select (bool b, const T& t, const T& f)
 #endif // DOXYGEN
 
 #endif //CHOWDSP_WDF_SAMPLE_TYPE_H
-
 
 namespace chowdsp
 {
@@ -5046,7 +5021,6 @@ namespace wdf
 
 #endif //CHOWDSP_WDF_RTYPE_DETAIL_H
 
-
 namespace chowdsp
 {
 namespace wdft
@@ -5075,7 +5049,8 @@ namespace wdft
             b_vec.clear();
             a_vec.clear();
 
-            rtype_detail::forEachInTuple ([&] (auto& port, size_t) { port.connectToParent (this); },
+            rtype_detail::forEachInTuple ([&] (auto& port, size_t)
+                                          { port.connectToParent (this); },
                                           downPorts);
         }
 
@@ -5084,7 +5059,8 @@ namespace wdft
             b_vec.clear();
             a_vec.clear();
 
-            rtype_detail::forEachInTuple ([&] (auto& port, size_t) { port.connectToParent (this); },
+            rtype_detail::forEachInTuple ([&] (auto& port, size_t)
+                                          { port.connectToParent (this); },
                                           downPorts);
         }
 
@@ -5098,7 +5074,8 @@ namespace wdft
         constexpr auto getPortImpedances()
         {
             std::array<T, numPorts - 1> portImpedances {};
-            rtype_detail::forEachInTuple ([&] (auto& port, size_t i) { portImpedances[i] = port.wdf.R; },
+            rtype_detail::forEachInTuple ([&] (auto& port, size_t i)
+                                          { portImpedances[i] = port.wdf.R; },
                                           downPorts);
 
             return portImpedances;
@@ -5119,7 +5096,8 @@ namespace wdft
             a_vec[upPortIndex] = wdf.a;
 
             rtype_detail::RtypeScatter (S_matrix, a_vec, b_vec);
-            rtype_detail::forEachInTuple ([&] (auto& port, size_t i) {
+            rtype_detail::forEachInTuple ([&] (auto& port, size_t i)
+                                          {
                                               auto portIndex = getPortIndex ((int) i);
                                               port.incident (b_vec[portIndex]); },
                                           downPorts);
@@ -5128,7 +5106,8 @@ namespace wdft
         /** Computes the reflected wave */
         inline T reflected() noexcept
         {
-            rtype_detail::forEachInTuple ([&] (auto& port, size_t i) {
+            rtype_detail::forEachInTuple ([&] (auto& port, size_t i)
+                                          {
                                               auto portIndex = getPortIndex ((int) i);
                                               a_vec[portIndex] = port.reflected(); },
                                           downPorts);
@@ -5165,7 +5144,6 @@ namespace wdft
 
 // #include "rtype_detail.h"
 
-
 namespace chowdsp
 {
 namespace wdft
@@ -5192,7 +5170,8 @@ namespace wdft
             b_vec.clear();
             a_vec.clear();
 
-            rtype_detail::forEachInTuple ([&] (auto& port, size_t) { port.connectToParent (this); },
+            rtype_detail::forEachInTuple ([&] (auto& port, size_t)
+                                          { port.connectToParent (this); },
                                           downPorts);
         }
 
@@ -5201,7 +5180,8 @@ namespace wdft
             b_vec.clear();
             a_vec.clear();
 
-            rtype_detail::forEachInTuple ([&] (auto& port, size_t) { port.connectToParent (this); },
+            rtype_detail::forEachInTuple ([&] (auto& port, size_t)
+                                          { port.connectToParent (this); },
                                           downPorts);
         }
 
@@ -5214,7 +5194,8 @@ namespace wdft
         constexpr auto getPortImpedances()
         {
             std::array<T, numPorts> portImpedances {};
-            rtype_detail::forEachInTuple ([&] (auto& port, size_t i) { portImpedances[i] = port.wdf.R; },
+            rtype_detail::forEachInTuple ([&] (auto& port, size_t i)
+                                          { portImpedances[i] = port.wdf.R; },
                                           downPorts);
 
             return portImpedances;
@@ -5231,10 +5212,12 @@ namespace wdft
         /** Computes both the incident and reflected waves at this root node. */
         inline void compute() noexcept
         {
-            rtype_detail::forEachInTuple ([&] (auto& port, size_t i) { a_vec[i] = port.reflected(); },
+            rtype_detail::forEachInTuple ([&] (auto& port, size_t i)
+                                          { a_vec[i] = port.reflected(); },
                                           downPorts);
             rtype_detail::RtypeScatter (S_matrix, a_vec, b_vec);
-            rtype_detail::forEachInTuple ([&] (auto& port, size_t i) { port.incident (b_vec[i]); },
+            rtype_detail::forEachInTuple ([&] (auto& port, size_t i)
+                                          { port.incident (b_vec[i]); },
                                           downPorts);
         }
 
@@ -5333,7 +5316,6 @@ inline T select (bool b, const T& t, const T& f)
 
 #endif //CHOWDSP_WDF_SAMPLE_TYPE_H
 
-
 namespace chowdsp
 {
 namespace wdft
@@ -5407,7 +5389,6 @@ namespace wdft
 } // namespace chowdsp
 
 #endif // CHOWDSP_WDF_WDFT_BASE_H
-
 
 namespace chowdsp
 {
@@ -5983,7 +5964,6 @@ namespace wdft
 
 // #include "wdft_base.h"
 
-
 namespace chowdsp
 {
 namespace wdft
@@ -6368,7 +6348,6 @@ namespace wdft
 
 // #include "wdft_base.h"
 
-
 namespace chowdsp
 {
 namespace wdft
@@ -6616,9 +6595,7 @@ namespace wdft
 
 // #include "wdft_base.h"
 
-
 // #include "../math/signum.h"
-
 
 namespace chowdsp
 {
@@ -6679,7 +6656,6 @@ namespace signum
 #include <cstdint>
 #include <cstddef>
 // #include "sample_type.h"
-
 
 namespace chowdsp
 {
@@ -6988,7 +6964,6 @@ namespace Omega
 
 #endif //OMEGA_H_INCLUDED
 
-
 namespace chowdsp
 {
 namespace wdft
@@ -7206,9 +7181,7 @@ namespace wdft
 
 #endif //CHOWDSP_WDF_WDFT_NONLINEARITIES_H
 
-
 #endif // CHOWDSP_WDF_T_INCLUDED
-
 
 namespace chowdsp
 {
@@ -7336,7 +7309,6 @@ namespace wdf
 #endif //CHOWDSP_WDF_WDF_BASE_H
 
 // #include "rtype_detail.h"
-
 
 namespace chowdsp
 {
@@ -7495,7 +7467,8 @@ namespace wdf
         }
 
         /** Implement this function to set the scattering matrix when an incoming impedance changes */
-        std::function<T (RtypeAdaptor&)> impedanceCalculator = [] (auto&) { return (T) 1; };
+        std::function<T (RtypeAdaptor&)> impedanceCalculator = [] (auto&)
+        { return (T) 1; };
 
     private:
         int getPortIndex (int vectorIndex)
@@ -7516,9 +7489,7 @@ namespace wdf
 
 #endif //CHOWDSP_WDF_WDF_RTYPE_H
 
-
 #endif // CHOWDSP_WDF_RTYPE_H_INCLUDED
-
 
 // #include "util/defer_impedance.h"
 #ifndef WAVEDIGITALFILTERS_DEFER_IMPEDANCE_H
@@ -7577,7 +7548,8 @@ namespace wdft
 #endif
 
             rtype_detail::forEachInTuple (
-                [] (auto& el, size_t) {
+                [] (auto& el, size_t)
+                {
                     el.dontPropagateImpedance = true;
                 },
                 elements);
@@ -7586,7 +7558,8 @@ namespace wdft
         ~ScopedDeferImpedancePropagation()
         {
             rtype_detail::forEachInTuple (
-                [] (auto& el, size_t) {
+                [] (auto& el, size_t)
+                {
                     el.dontPropagateImpedance = false;
                     el.calcImpedance();
                 },
@@ -7600,7 +7573,6 @@ namespace wdft
 } // namespace chowdsp
 
 #endif //WAVEDIGITALFILTERS_DEFER_IMPEDANCE_H
-
 
 #if defined(_MSC_VER)
 #pragma warning(pop)

@@ -32,7 +32,8 @@ namespace wdft
             b_vec.clear();
             a_vec.clear();
 
-            rtype_detail::forEachInTuple ([&] (auto& port, size_t) { port.connectToParent (this); },
+            rtype_detail::forEachInTuple ([&] (auto& port, size_t)
+                                          { port.connectToParent (this); },
                                           downPorts);
         }
 
@@ -41,7 +42,8 @@ namespace wdft
             b_vec.clear();
             a_vec.clear();
 
-            rtype_detail::forEachInTuple ([&] (auto& port, size_t) { port.connectToParent (this); },
+            rtype_detail::forEachInTuple ([&] (auto& port, size_t)
+                                          { port.connectToParent (this); },
                                           downPorts);
         }
 
@@ -55,7 +57,8 @@ namespace wdft
         constexpr auto getPortImpedances()
         {
             std::array<T, numPorts - 1> portImpedances {};
-            rtype_detail::forEachInTuple ([&] (auto& port, size_t i) { portImpedances[i] = port.wdf.R; },
+            rtype_detail::forEachInTuple ([&] (auto& port, size_t i)
+                                          { portImpedances[i] = port.wdf.R; },
                                           downPorts);
 
             return portImpedances;
@@ -76,7 +79,8 @@ namespace wdft
             a_vec[upPortIndex] = wdf.a;
 
             rtype_detail::RtypeScatter (S_matrix, a_vec, b_vec);
-            rtype_detail::forEachInTuple ([&] (auto& port, size_t i) {
+            rtype_detail::forEachInTuple ([&] (auto& port, size_t i)
+                                          {
                                               auto portIndex = getPortIndex ((int) i);
                                               port.incident (b_vec[portIndex]); },
                                           downPorts);
@@ -85,7 +89,8 @@ namespace wdft
         /** Computes the reflected wave */
         inline T reflected() noexcept
         {
-            rtype_detail::forEachInTuple ([&] (auto& port, size_t i) {
+            rtype_detail::forEachInTuple ([&] (auto& port, size_t i)
+                                          {
                                               auto portIndex = getPortIndex ((int) i);
                                               a_vec[portIndex] = port.reflected(); },
                                           downPorts);

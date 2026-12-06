@@ -19,8 +19,8 @@ jobs:
       - name: Install Linux Deps
         run: |
           sudo apt update
-          sudo apt -y install clang-format-14
-          clang-format-14 --version
+          sudo apt -y install clang-format-18
+          clang-format-18 --version
       - name: Checkout code
         uses: actions/checkout@v2
         with:
@@ -29,7 +29,7 @@ jobs:
 
       - name: Run clang-format
         shell: bash
-        run: find . -iname "*.h" -o -iname "*.cpp" | xargs clang-format-14 -style=file -verbose -i
+        run: find . -iname "*.h" -o -iname "*.cpp" | xargs clang-format-18 -style=file -verbose -i
 
       - name: Commit & Push changes
         uses: actions-js/push@master
