@@ -27,7 +27,8 @@ public:
         Vres.setVoltage (inSamp);
         R.compute();
 
-        return wdft::voltage<FloatType> (Res1m) + wdft::voltage<FloatType> (S2) + wdft::voltage<FloatType> (Res3m);
+        // Wiper voltage of the treble pot. The port voltage of S3 is -(V_Res2 + V_Res3p).
+        return -(wdft::voltage<FloatType> (Res1m) + wdft::voltage<FloatType> (S3) + wdft::voltage<FloatType> (Res3m));
     }
 
     void setParams (FloatType highPot, FloatType lowPot, FloatType midPot)

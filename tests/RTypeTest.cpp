@@ -135,22 +135,22 @@ TEST_CASE ("RType Test")
 {
     SECTION ("Bassman Bass Test")
     {
-        bassmanFreqTest (0.5f, 0.001f, 60.0f, -9.0f, 0.5f);
+        bassmanFreqTest (0.5f, 0.001f, 60.0f, -1.6f, 0.5f);
     }
 
     SECTION ("Bassman Treble Test")
     {
-        bassmanFreqTest (0.999f, 0.999f, 15000.0f, 4.3f, 0.5f);
+        bassmanFreqTest (0.999f, 0.999f, 15000.0f, -0.1f, 0.5f);
     }
 
     SECTION ("Bassman Poly Bass Test")
     {
-        bassmanPolyFreqTest (0.5f, 0.001f, 60.0f, -9.0f, 0.5f);
+        bassmanPolyFreqTest (0.5f, 0.001f, 60.0f, -1.6f, 0.5f);
     }
 
     SECTION ("Bassman Poly Treble Test")
     {
-        bassmanPolyFreqTest (0.999f, 0.999f, 15000.0f, 4.3f, 0.5f);
+        bassmanPolyFreqTest (0.999f, 0.999f, 15000.0f, -0.1f, 0.5f);
     }
 
     SECTION ("Baxandall Bass Test")
